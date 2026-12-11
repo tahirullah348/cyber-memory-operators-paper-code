@@ -1,0 +1,308 @@
+{
+  "random_seeds": {
+    "exp_theory_check.py": 7,
+    "exp_phase.py": 11,
+    "figs_theory.py": 3,
+    "figs_bench.py (jitter only)": 0,
+    "IsolationForest random_state": 0,
+    "verify_theory.py": 0
+  },
+  "operator": {
+    "gamma_grid": [
+      0.5,
+      0.7,
+      0.9
+    ],
+    "window_grid_n": [
+      6,
+      12,
+      24,
+      48,
+      96
+    ],
+    "interior_lambda_grid": [
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3
+    ]
+  },
+  "ewma": {
+    "alpha_grid": [
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ]
+  },
+  "cusum": {
+    "k_grid": [
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "alpha_grid": [
+      0.02,
+      0.1
+    ]
+  },
+  "rolling_z": {
+    "window_grid": [
+      6,
+      12,
+      24,
+      48,
+      96
+    ]
+  },
+  "isolation_forest": {
+    "lag_window_grid": [
+      8,
+      16,
+      32
+    ],
+    "n_estimators": 100
+  },
+  "calibration": "first 15% of each series, labelled points excluded; threshold = 99.5th percentile of calibration scores",
+  "cross_validation": "2 folds across series, alternating within each NAB domain; config maximising mean AUC on one fold evaluated on the other",
+  "selected_configurations": {
+    "FRO-sliding (interior lam)": {
+      "fold0": [
+        "fro",
+        "0.7",
+        "96",
+        "0.01"
+      ],
+      "fold1": [
+        "fro",
+        "0.5",
+        "48",
+        "0.003"
+      ]
+    },
+    "FRO-sliding, lam=0 (anchored)": {
+      "fold0": [
+        "fro",
+        "0.5",
+        "96",
+        "0.0"
+      ],
+      "fold1": [
+        "fro",
+        "0.5",
+        "96",
+        "0.0"
+      ]
+    },
+    "FRO-sliding, lam=inf (RL)": {
+      "fold0": [
+        "fro",
+        "0.5",
+        "96",
+        "inf"
+      ],
+      "fold1": [
+        "fro",
+        "0.9",
+        "12",
+        "inf"
+      ]
+    },
+    "FRO-sliding, plug-in lam(t)": {
+      "fold0": [
+        "plug",
+        "0.5",
+        "96"
+      ],
+      "fold1": [
+        "plug",
+        "0.5",
+        "48"
+      ]
+    },
+    "FRO-block (original)": {
+      "fold0": [
+        "block",
+        "0.5",
+        "96",
+        "0.01"
+      ],
+      "fold1": [
+        "block",
+        "0.5",
+        "96",
+        "0.0"
+      ]
+    },
+    "FRO-block + position norm.": {
+      "fold0": [
+        "blockpos",
+        "0.9",
+        "96",
+        "0.03"
+      ],
+      "fold1": [
+        "blockpos",
+        "0.5",
+        "96",
+        "0.0"
+      ]
+    },
+    "FRO-block, 4 overlapping grids": {
+      "fold0": [
+        "blockov",
+        "0.9",
+        "96",
+        "0.03"
+      ],
+      "fold1": [
+        "blockov",
+        "0.9",
+        "48",
+        "0.0"
+      ]
+    },
+    "Tempered fractional integral": {
+      "fold0": [
+        "temp",
+        "0.9",
+        "96",
+        "0.03"
+      ],
+      "fold1": [
+        "temp",
+        "0.9",
+        "12",
+        "0.0"
+      ]
+    },
+    "EWMA": {
+      "fold0": [
+        "ewma",
+        "0.01"
+      ],
+      "fold1": [
+        "ewma",
+        "0.02"
+      ]
+    },
+    "EWMA residual": {
+      "fold0": [
+        "ewmares",
+        "0.01"
+      ],
+      "fold1": [
+        "ewmares",
+        "0.05"
+      ]
+    },
+    "Rolling z-score": {
+      "fold0": [
+        "rollz",
+        "12"
+      ],
+      "fold1": [
+        "rollz",
+        "6"
+      ]
+    },
+    "CUSUM": {
+      "fold0": [
+        "cusum",
+        "0.25",
+        "0.1"
+      ],
+      "fold1": [
+        "cusum",
+        "0.25",
+        "0.1"
+      ]
+    },
+    "Isolation forest": {
+      "fold0": [
+        "iforest",
+        "32"
+      ],
+      "fold1": [
+        "iforest",
+        "32"
+      ]
+    },
+    "Raw z-score": {
+      "fold0": [
+        "raw"
+      ],
+      "fold1": [
+        "raw"
+      ]
+    }
+  },
+  "phase_study": {
+    "n_or_L": 500,
+    "N": 6500,
+    "calibration": 1500,
+    "trials_per_cell": 160,
+    "split": "alternate trials: selection / held-out",
+    "D": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "P": [
+      5,
+      20,
+      50,
+      150,
+      400
+    ],
+    "lambda": [
+      0,
+      0.0003,
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      "inf"
+    ],
+    "anomaly_amplitude_sigma": 4
+  },
+  "tradeoff_study": {
+    "n": 100,
+    "N": 6000,
+    "calibration": 2000,
+    "V_over_sigma2": "logspace(-2,2,9)",
+    "series_per_V": 60,
+    "anomalies": "8 x (3 sigma, 20 samples)",
+    "baseline": "AR(1), correlation time 20n"
+  },
+  "nab_machine_temperature": {
+    "block_L": 288,
+    "gamma": 0.7,
+    "calibration_samples": 2076,
+    "lambda": [
+      0,
+      0.001,
+      0.005,
+      0.02,
+      0.1,
+      "inf"
+    ],
+    "ewma_alpha": [
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ]
+  }
+}
